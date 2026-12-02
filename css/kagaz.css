@@ -112,6 +112,20 @@ body::after {
 /* ---------------------------------------------------------- 3 LAYOUT */
 .wrap { width: 100%; max-width: var(--max-width); margin-inline: auto; padding-inline: var(--margin); }
 .g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+/* Column placement on the twelve-column grid. These were inline styles,
+   which no media query can reach, so on a phone a specimen pinned to
+   columns 9-12 stayed there and ran off the page. The values are the same;
+   as classes they can recompose below. .col-* sets only the END, as a span,
+   so a .start-* alongside it places the item without eating the span --
+   `grid-column: span 2` would put the span in the START slot and be
+   overwritten. */
+.col-2 { grid-column-end: span 2; }
+.col-4 { grid-column-end: span 4; }
+.col-5 { grid-column-end: span 5; }
+.col-6 { grid-column-end: span 6; }
+.col-7 { grid-column-end: span 7; }
+.start-7 { grid-column-start: 7; }
+.start-9 { grid-column-start: 9; }
 
 .section { padding-block: var(--section-gap); position: relative; }
 .section--tight { padding-block: clamp(56px, 7vw, 96px); }
@@ -727,7 +741,7 @@ html:not(.js) .curtain { display: none; }
 /* ------------------------------------------------------ 8 RESPONSIVE */
 
 /* tablet: 768–1023 — 12 cols collapse to editorial 6+6 / stacked spreads */
-@media (max-width: 1023px) {
+@media (max-width: 1024px) {
   .hero__copy { grid-column: 1 / -1; }
   .hero__visual { grid-column: 3 / span 8; max-width: 440px; justify-self: center; width: 100%; }
   .plate__meta, .plate--rev .plate__meta { grid-column: 1 / -1; grid-row: 2; position: static; }
@@ -755,7 +769,10 @@ html:not(.js) .curtain { display: none; }
 
 /* mobile: < 768 — single column, nav collapses to sheet, strip becomes swipe */
 @media (max-width: 767px) {
-  :root { --gutter: 16px; --nav-h: 58px; }
+  /* the mono metadata sits at 11px on desktop; on a phone that is below
+     comfortable reading, so the two mono steps come up slightly. The
+     caps-and-tracking character is unchanged. */
+  :root { --gutter: 16px; --nav-h: 58px; --t-mono: .875rem; --t-mono-s: .8125rem; }
   .nav__links { display: none; }
   .nav .wrap { grid-template-columns: minmax(0, 1fr) auto; }
   .nav__toggle {
@@ -817,11 +834,85 @@ html:not(.js) .curtain { display: none; }
   .related > :nth-child(3) { display: none; }
   .caps { grid-template-columns: 1fr; }
   .email-btn { width: 100%; justify-content: space-between; padding: 18px 20px; }
-  .footer__grid > * { grid-column: span 6 !important; }
-  .footer__grid > :first-child { grid-column: 1 / -1 !important; }
+  /* twelve columns is not a phone layout: wide placements take the full
+     width, narrow ones pair up two to a row. This supersedes the footer's
+     old !important overrides, which existed only to beat inline styles. */
+  .col-5, .col-6, .col-7 { grid-column: 1 / -1; }
+  .col-2, .col-4 { grid-column-end: span 6; }
+  .start-7, .start-9 { grid-column-start: auto; }
 }
 
 /* wide: ≥ 1440 the grid stops growing; margins absorb the rest */
+/* ==========================================================================
+   TABLET  768–1023 — its own band, not a wide phone or a squeezed desktop
+   ========================================================================== */
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* 11px mono is a desktop caption size; a tablet is held closer and
+     tapped, so the small mono step comes up one notch. The nav links
+     below are pinned explicitly so they do not grow with it. */
+  :root { --t-mono-s: .75rem; }
+  /* The centred nav squeezed the brand into two lines here: the two outer
+     grid tracks are equal, so the brand only ever gets as much room as the
+     links leave. Dropping the index numerals — a desktop flourish — and
+     tightening the gap gives the brand its single line back while keeping
+     the links on the page centre. */
+  .brand__word { font-size: 1.35rem; white-space: nowrap; }
+  .nav__links { gap: 14px; }
+  .nav__links a:not(.btn) .n { display: none; }
+  .nav__links a:not(.btn) { font-size: .6875rem; }
+  .nav__links .btn { padding: 8px 13px; }
+
+  /* The lotus is the hero's signature and still leads, but at 520px it ate
+     the whole first screen in portrait and pushed the headline under the
+     fold. Smaller, so the lotus and the headline arrive together. */
+  .mx-hero .hero__visual { max-width: 390px; }
+
+  /* room enough for two columns of work cards, which a phone cannot give */
+  .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* short landscape, tablet on its side. Width-bounded on purpose: a 1280x800
+   desktop monitor is also landscape under 820px tall, and desktop must not
+   move. */
+@media (orientation: landscape) and (max-height: 820px) and (max-width: 1024px) {
+  .mx-hero .hero__visual { max-width: min(100%, 360px); }
+}
+
+/* ==========================================================================
+   TOUCH ERGONOMICS  ≤1023 — nothing below a comfortable tap
+   ========================================================================== */
+@media (max-width: 1024px) {
+  /* 44px is the floor people can hit reliably. These were 15–31px. */
+  .nav__toggle { padding: 15px 14px; }
+  .link { padding-block: 9px; }
+  .year__list a { padding-block: 7px; }
+  .tag { padding-block: 9px; }
+  .sys-nav a { padding-block: 12px; }
+  /* metadata links sat at 16-20px tall, under the 24px AA target floor */
+  .spec dd a, [data-cs-crumbs] a, .ledger .l-title a { display: inline-block; padding-block: 5px; }
+  /* footer lists were 16px-tall inline anchors — below the 24px AA floor.
+     Block display gives them a real hit area without moving anything. */
+  .footer li a { display: inline-block; padding-block: 8px; }
+  .footer li + li { margin-top: 0; }
+}
+
+/* ==========================================================================
+   SMALL MOBILE  ≤374 — the 320px end, where every pixel of gutter counts
+   ========================================================================== */
+/* 431 and under: half of a 400px screen leaves a card about 180px wide,
+   which is below what the caption needs. One per row from here down. */
+@media (max-width: 430px) {
+  .col-4 { grid-column: 1 / -1; }
+}
+
+@media (max-width: 374px) {
+  :root { --gutter: 14px; }
+  .brand__word { font-size: 1.05rem; }
+  .nav__toggle .lbl { display: none; }        /* bars only; the word costs width */
+  .nav__toggle { padding: 17px 15px; }
+  .email-btn { font-size: clamp(1.1rem, 5.5vw, 1.5rem); padding: 18px 20px; gap: 10px; }
+}
+
 @media (min-width: 1440px) {
   :root { --margin: 64px; }
 }

@@ -198,7 +198,7 @@ html.mx-dragging .mx-shreya{ z-index:790; }
 .mx-burst{ position:fixed; left:0; top:0; z-index:761; width:14px; height:14px; pointer-events:none; animation:mxBurst .9s var(--ease-editorial) forwards; }
 @keyframes mxBurst{ to{ transform:translate3d(var(--bx),var(--by),0) rotate(var(--br)); opacity:0; } }
 
-@media (max-width:1023px){
+@media (max-width:1024px){
   .mx .hero{ background:linear-gradient(180deg, rgba(26,5,11,.93) 0%, rgba(26,5,11,.86) 62%, rgba(26,5,11,.5) 100%) !important; }
 }
 @media (max-width:767px){

@@ -75,10 +75,10 @@
   .dd > div + div { border-left: var(--border-ink); }
   .dd li { padding: 10px 0; border-bottom: var(--border-brass); font-size: .9375rem; }
   .dd h3 { font-family: var(--font-brutalist); text-transform: uppercase; font-size: 1.125rem; margin-bottom: 8px; }
-  .demo-wipe { width: 220px; }
+  .demo-wipe { width: min(220px, 100%); }   /* fixed 220px overflowed the phone */
   .demo-wipe .mat__win { aspect-ratio: 4/5; }
 
-  @media (max-width: 1023px) {
+  @media (max-width: 1024px) {
     .sys-aside { display: none; }
     .sys-body { grid-column: 1 / -1; }
     .sitemap { grid-template-columns: 1fr 1fr; }
@@ -361,15 +361,15 @@
         <div class="specimen">
           <div class="spec-label mono-s"><span>5.5 Archival mat · card · duotone</span><span>.mat · .card · .duo</span></div>
           <div class="g12" style="row-gap:24px;align-items:start">
-            <a class="card" href="plate.html?w=burnt-bus" style="grid-column:span 4">
+            <a class="card col-4" href="plate.html?w=burnt-bus">
               <div class="mat"><div class="mat__win" style="aspect-ratio:4/5"><img src="assets/img/burnt-bus.jpg" alt="Burnt bus plate" loading="lazy"></div></div>
               <div class="card__meta"><span class="card__title">Mat · default</span><span class="idx"><span class="deva">१३</span><span>/ 13</span></span><span class="card__sub mono-s">Full colour, 1.03× zoom inside the frame</span></div>
             </a>
-            <a class="card" href="plate.html?w=afterimage" style="grid-column:span 4">
+            <a class="card col-4" href="plate.html?w=afterimage">
               <div class="mat duo"><div class="mat__win" style="aspect-ratio:4/5"><img src="assets/img/afterimage.jpg" alt="Afterimage plate" loading="lazy"></div></div>
               <div class="card__meta"><span class="card__title">Mat · duotone</span><span class="idx"><span class="deva">१०</span><span>/ 10</span></span><span class="card__sub mono-s">Courtyard + Kagaz, snaps to colour on hover</span></div>
             </a>
-            <a class="card" href="plate.html?w=aankhein" style="grid-column:span 4">
+            <a class="card col-4" href="plate.html?w=aankhein">
               <div class="mat mat--shadow"><div class="mat__win" style="aspect-ratio:4/5"><img src="assets/img/aankhein.jpg" alt="Aankhein plate" loading="lazy"></div></div>
               <div class="card__meta"><span class="card__title">Mat · plate</span><span class="idx"><span class="deva">२७</span><span>/ 27</span></span><span class="card__sub mono-s">Hard 8px shadow for hero moments only</span></div>
             </a>
@@ -385,8 +385,8 @@
             </tbody>
           </table>
           <div class="g12" style="row-gap:24px;align-items:start">
-            <dl class="spec" style="grid-column:span 6"><dt>Date</dt><dd>29 Nov 2025</dd><dt>Format</dt><dd>3:2 · 3464 × 2309 px</dd></dl>
-            <div style="grid-column:span 6">
+            <dl class="spec col-6"><dt>Date</dt><dd>29 Nov 2025</dd><dt>Format</dt><dd>3:2 · 3464 × 2309 px</dd></dl>
+            <div class="col-6">
               <div class="filters" role="group" aria-label="Filter demo">
                 <button type="button" aria-pressed="true">All <span class="c">26</span></button>
                 <button type="button" aria-pressed="false">Night <span class="c">09</span></button>
@@ -411,7 +411,7 @@
           <p class="sec-meta mono-s muted">Heavy paper and camera shutters. Never bouncy.</p>
         </header>
         <div class="g12" style="row-gap:28px;align-items:start">
-          <div style="grid-column:span 7" class="tbl-wrap">
+          <div class="tbl-wrap col-7">
             <table class="tbl">
               <thead><tr><th>Pattern</th><th>Spec</th></tr></thead>
               <tbody>
@@ -427,7 +427,7 @@
               </tbody>
             </table>
           </div>
-          <div style="grid-column:9 / span 4">
+          <div class="col-4 start-9">
             <figure class="mat demo-wipe"><div class="mat__win wipe is-in" id="demo-wipe"><img src="assets/img/three-frames.jpg" alt="Three Frames plate" loading="lazy"></div><figcaption class="mat__cap mono-s"><span>Wipe demo</span><span>900ms</span></figcaption></figure>
             <button class="btn btn-secondary" type="button" style="margin-top:18px" id="replay">Replay the wipe</button>
           </div>
@@ -443,7 +443,7 @@
         </header>
         <div class="tbl-wrap">
           <table class="tbl">
-            <thead><tr><th>Element</th><th>Desktop ≥ 1024</th><th>Tablet 768–1023</th><th>Mobile &lt; 768</th></tr></thead>
+            <thead><tr><th>Element</th><th>Desktop ≥ 1025</th><th>Tablet 768–1024</th><th>Mobile &lt; 768</th></tr></thead>
             <tbody>
               <tr><td>Nav</td><td>Mono links + button</td><td>Same</td><td>"Index" button → full-height paper sheet with Devanagari numerals</td></tr>
               <tr><td>Hero</td><td>7/5 split, plate right</td><td>Copy full width, plate centred below</td><td>Stacked; CTAs stretch to full width</td></tr>
@@ -452,7 +452,11 @@
               <tr><td>Film strip</td><td>Drag + arrows</td><td>Swipe + arrows</td><td>Swipe; one frame and a peek (72vw)</td></tr>
               <tr><td>Archive</td><td>4 columns</td><td>3 columns</td><td>2 columns; filters wrap into a grid</td></tr>
               <tr><td>Plate page</td><td>Plate fits one screen, sticky spec</td><td>Spec moves under the plate</td><td>Same; prev/next stack</td></tr>
-              <tr><td>Type</td><td colspan="3">Fluid clamp() from 46px to 96px display; body 16–18px; mono never under 11px</td></tr>
+              <tr><td>Nav links</td><td>Index numerals shown</td><td>Numerals dropped, labels tightened so the brand keeps one line</td><td>Links collapse into the Index sheet</td></tr>
+              <tr><td>Twelve-column placements</td><td colspan="2">As set (<span class="mono-s">.col-*</span> + <span class="mono-s">.start-*</span>)</td><td>Spans of 5 or more go full width; 2 and 4 pair up, then go full width under 431</td></tr>
+              <tr><td>Tap targets</td><td>Pointer sizes</td><td colspan="2">Nothing interactive under 24px tall; nav, filters and the Index toggle at 44px+</td></tr>
+              <tr><td>Gutter</td><td>24px</td><td>24px</td><td>16px, and 14px under 375</td></tr>
+              <tr><td>Type</td><td colspan="3">Fluid clamp() from 46px to 96px display; body 16–18px; small mono 11px on desktop, 12px on tablet, 13px on phones</td></tr>
             </tbody>
           </table>
         </div>
@@ -499,11 +503,11 @@
 <footer class="footer on-dark">
   <div class="wrap">
     <div class="g12 footer__grid">
-      <div style="grid-column:span 5">
+      <div class="col-5">
         <p class="footer__sign" lang="hi">फिर मिलेंगे</p>
         <p class="mono-s muted" style="margin-top:12px">phir milenge — see you again</p>
       </div>
-      <div style="grid-column:7 / span 2">
+      <div class="col-2 start-7">
         <h3>Index</h3>
         <ul class="mono-s">
           <li><a href="archive.html">01 Archive</a></li>
@@ -512,7 +516,7 @@
           <li><a href="index.html#contact">04 Contact</a></li>
         </ul>
       </div>
-      <div style="grid-column:span 2">
+      <div class="col-2">
         <h3>Elsewhere</h3>
         <ul class="mono-s">
           <li><a href="https://www.instagram.com/_cries.frantically_/?jplx=MWRzNGJsZ3JvNHpxag==" data-social="instagram" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
@@ -520,7 +524,7 @@
           <li><a href="https://www.linkedin.com/in/shreya-tiwari-7bb0b8262/" data-social="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
         </ul>
       </div>
-      <div style="grid-column:span 2">
+      <div class="col-2">
         <h3>Local time</h3>
         <p class="mono-s clock" data-ist>--:--:-- IST</p>
         <p class="mono-s muted" style="margin-top:8px">India</p>
