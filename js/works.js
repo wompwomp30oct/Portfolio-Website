@@ -35,7 +35,7 @@ window.SERIES = {
 };
 
 window.WORKS = [
-  { slug: 'hojao', title: 'Fuck Off Hojao', date: '2023-12-09', series: 'collage', w: 1080, h: 1440,
+  { slug: 'hojao', title: 'F**k off hojao', date: '2023-12-09', series: 'collage', w: 1080, h: 1440,
     note: 'Ransom-note lettering cut from mismatched type and pasted over a garden group photo. Sunflowers stand in for every face.',
     tags: ['ransom type', 'cut-out', 'sunflower'] },
 
@@ -47,19 +47,11 @@ window.WORKS = [
     note: 'Late-afternoon light across a back seat. Faces cross-hatched out so that posture does all of the talking.',
     tags: ['scribble', 'warm grade'] },
 
-  { slug: 'what-you-looking-at', title: 'What You Looking At?', date: '2024-04-09', series: 'poster', w: 1448, h: 2574,
-    note: 'Lips and a hand inverted into cyan, with the question chalked in green straight across the mouth.',
-    tags: ['inversion', 'hand lettering'] },
-
-  { slug: 'teachers-pet', title: "Teacher's Pet", date: '2024-06-07', series: 'poster', w: 506, h: 900,
-    note: 'A magenta-flooded eye whose tear runs pink. Every insult it has heard is typeset around the iris and along the lid.',
-    tags: ['type on path', 'magenta flood'] },
-
   { slug: 'costume-rash', title: 'This Costume Is Giving Me a Rash', date: '2024-12-28', series: 'collage', w: 1949, h: 3464,
     note: 'Dancers in gold-and-white costume, daisies for faces, one speech bubble with the complaint, and a white drip melting into black.',
     tags: ['speech bubble', 'drip', 'daisy'] },
 
-  { slug: 'jaa-naa', title: 'Jaa Naa Lavdi', date: '2025-09-09', series: 'collage', w: 1200, h: 1600,
+  { slug: 'jaa-naa', title: 'Jaa na L**di', date: '2025-09-09', series: 'collage', w: 1200, h: 1600,
     note: 'A street pup on a magenta-graded rug, interrupted by comic starbursts saying what the dog is clearly thinking.',
     tags: ['starburst', 'indie pup'] },
 
@@ -103,10 +95,6 @@ window.WORKS = [
     note: 'Hands and rings in a shaken frame, letterboxed hard in black.',
     tags: ['letterbox', 'shake'] },
 
-  { slug: 'smoke-break', title: 'Smoke Break', date: '2026-04-28', series: 'collage', w: 1772, h: 1080,
-    note: 'A smoker re-printed in magenta and acid green, with a blue map pattern layered over the skin.',
-    tags: ['duotone', 'pattern overlay'] },
-
   { slug: 'rooftop', title: 'Rooftop', date: '2026-06-15', series: 'day', w: 3000, h: 4000,
     note: 'Wide-angle under banana leaves against a hard blue sky.',
     tags: ['wide angle', 'hard sky'] },
@@ -143,7 +131,7 @@ window.WORKS = [
     note: 'Five horizontal slices of the same pair of eyes, graded acid-yellow to red, with the title in a high-contrast italic serif.',
     tags: ['film strip', 'italic serif', 'grain'] },
 
-  { slug: 'untitled-eye', title: 'Untitled (Eye)', date: null, series: 'night', w: 736, h: 414,
+  { slug: 'untitled-eye', title: 'Nazar', date: null, series: 'night', w: 736, h: 414,
     note: 'An eye in close-up, split by a hard lime-and-magenta block of colour.',
     tags: ['close-up', 'colour block'] },
 

@@ -7,10 +7,10 @@
 /* ---- edit these once; every [data-email] / [data-social] fills from here */
 var SITE = {
   name: 'Shreya Tiwari',
-  email: 'hello@yourname.in',              // TODO: replace with the real address
-  instagram: 'https://instagram.com/',      // TODO
-  pinterest: 'https://pinterest.com/',      // TODO
-  behance: 'https://behance.net/'           // TODO
+  email: 'shreyatiwari30oct@gmail.com',
+  instagram: 'https://www.instagram.com/_cries.frantically_/?jplx=MWRzNGJsZ3JvNHpxag==',
+  pinterest: 'https://in.pinterest.com/bleeegghhhhh/_created/',
+  linkedin: 'https://www.linkedin.com/in/shreya-tiwari-7bb0b8262/'
 };
 
 (function () {
@@ -68,7 +68,13 @@ var SITE = {
     var t = $('[data-email-text]', el) || (el.hasAttribute('data-email-text') ? el : null);
     if (t) t.textContent = SITE.email;
   });
-  $$('[data-social]').forEach(function (a) { var k = a.getAttribute('data-social'); if (SITE[k]) a.href = SITE[k]; });
+  $$('[data-social]').forEach(function (a) {
+    var k = a.getAttribute('data-social');
+    if (!SITE[k]) return;
+    a.href = SITE[k];
+    a.target = '_blank';                  /* every social link leaves the site */
+    a.rel = 'noopener noreferrer';
+  });
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
   $$('[data-count]').forEach(function (el) {
     var k = el.getAttribute('data-count');

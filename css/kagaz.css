@@ -335,7 +335,15 @@ a:hover .mat__win img, .mat:hover .mat__win img { transform: scale(1.03); }
   background: var(--bg-kagaz);
   border-bottom: var(--border-ink);
 }
-.nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+/* three tracks, the outer two equal, so the links land on the page centre
+   and not merely in the space the brand leaves over */
+.nav .wrap {
+  height: 100%; display: grid; align-items: center; gap: 24px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.nav .brand { justify-self: start; }
+.nav__links { justify-self: center; }
+.nav__toggle { justify-self: end; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
 .brand__mono {
   display: grid; place-items: center;
@@ -569,22 +577,39 @@ a:hover .mat__win img, .mat:hover .mat__win img { transform: scale(1.03); }
 .opento__b { grid-column: 7 / span 6; }
 
 /* 6.6 year ledger on the homepage */
-.years { border-top: var(--border-ink); }
+.years {
+  border-top: var(--border-ink);
+  /* One variable sets the label type size AND the track it sits in, so the
+     two can never disagree. 7.15em is the widest label (Undated) in this
+     face; a four-figure year needs about 2.8em, and the slack keeps every
+     row on the same two columns instead of Undated running into the count. */
+  --year-fs: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem);
+  --year-col: calc(var(--year-fs) * 7.15);
+  --year-count: clamp(6rem, 5rem + 2vw, 8rem);
+}
 .year {
-  display: grid; grid-template-columns: 10rem 7rem 1fr auto; align-items: baseline; gap: 16px 24px;
+  display: grid; grid-template-columns: var(--year-col) var(--year-count) 1fr auto;
+  align-items: baseline; gap: 16px 24px;
   padding: 22px 0 22px 16px; border-bottom: var(--border-ink);
   position: relative; transition: background-color var(--duration-snap) linear, box-shadow var(--duration-snap) linear;
 }
 .year:hover { background: var(--bg-parchment); box-shadow: inset 4px 0 0 var(--accent-sindoor); }
-.year__y { font-family: var(--font-brutalist); font-weight: 800; font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); line-height: 1; letter-spacing: -.03em; }
+.year__y { min-width: 0; white-space: nowrap; font-family: var(--font-brutalist); font-weight: 800; font-size: var(--year-fs); line-height: 1; letter-spacing: -.03em; }
 .year__list { display: flex; flex-wrap: wrap; gap: 4px 0; }
 .year__list a { text-decoration: none; }
 .year__list a:hover { color: var(--accent-sindoor); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .year__list a:not(:last-child)::after { content: " / "; color: var(--rule-brass); white-space: pre; }
 
 /* 6.7 contact */
-.contact { text-align: left; }
-.contact .display { max-width: 16ch; }
+.contact { text-align: center; }
+.contact .display { max-width: 16ch; margin-inline: auto; }
+/* 46ch stopped 29px short of the sentence and dropped "liked." onto a
+   second line; 52ch holds it on one line on desktop and still wraps
+   naturally once the column is genuinely too narrow */
+.contact .lede { margin-inline: auto; max-width: 52ch; }
+.contact .sec-head .sec-meta { text-align: right; }
+.contact .tags { justify-content: center; }
+.contact .email-btn { margin-inline: auto; justify-content: center; }
 .email-btn {
   display: inline-flex; align-items: center; gap: 18px; flex-wrap: wrap;
   margin-top: 40px; padding: 22px 28px;
@@ -723,7 +748,8 @@ html:not(.js) .curtain { display: none; }
   .cs-media.is-wide + .cs-side { display: block; }
   .details__note, .details__strips { grid-column: 1 / -1; }
   .caps { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .year { grid-template-columns: 7rem 6rem 1fr; }
+  .year { grid-template-columns: var(--year-col) var(--year-count) 1fr; }
+  .years { --year-count: 6rem; }
   .year .link { display: none; }
 }
 
@@ -731,6 +757,7 @@ html:not(.js) .curtain { display: none; }
 @media (max-width: 767px) {
   :root { --gutter: 16px; --nav-h: 58px; }
   .nav__links { display: none; }
+  .nav .wrap { grid-template-columns: minmax(0, 1fr) auto; }
   .nav__toggle {
     display: inline-flex; align-items: center; gap: 10px;
     border: var(--border-ink); background: var(--bg-kagaz); padding: 8px 12px; cursor: pointer;

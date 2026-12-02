@@ -16,11 +16,11 @@
 <link rel="stylesheet" href="css/maximal.css">
 <link rel="stylesheet" href="css/home.css">
 <script>
-/* first visit only: the lotus opening (js/home.js). Never with reduced motion or a #link;
+/* every visit: the lotus opening (js/home.js). Never with reduced motion or a #link;
    a safety timer releases the page even if a script fails. */
 (function () {
   try {
-    if (localStorage.getItem('kz-lotus-seen') || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.documentElement.classList.add('mx-intro');
     setTimeout(function () { document.documentElement.classList.remove('mx-intro', 'mx-intro-out'); }, 12000);
   } catch (e) {}
@@ -50,7 +50,7 @@
 </header>
 <div class="sheet" id="sheet">
   <ol>
-    <li><a href="archive.html"><span class="deva">०१</span><span class="s-title">Archive</span><span class="mono-s muted"><span data-count="all">29</span> plates</span></a></li>
+    <li><a href="archive.html"><span class="deva">०१</span><span class="s-title">Archive</span><span class="mono-s muted"><span data-count="all">26</span> plates</span></a></li>
     <li><a href="about.html"><span class="deva">०२</span><span class="s-title">About</span><span class="mono-s muted">Practice</span></a></li>
     <li><a href="system.html"><span class="deva">०३</span><span class="s-title">Colophon</span><span class="mono-s muted">System</span></a></li>
     <li><a href="#contact"><span class="deva">०४</span><span class="s-title">Contact</span><span class="mono-s muted">Say hello</span></a></li>
@@ -61,7 +61,7 @@
 <main id="main">
 
 <!-- ============================================================ HERO
-     The lotus is the hero. On a first visit it blooms centre stage
+     The lotus is the hero. On every visit it blooms centre stage
      (js/home.js) and then glides into this spot, so the hero is the
      opening's last frame. Shreya sits in it, typing (js/maximal.js). -->
 <section class="hero on-dark mx-hero" aria-labelledby="hero-t">
@@ -86,10 +86,6 @@
           <div class="mx-lotus__float"><div class="mx-lotus__art"></div></div>
         </div>
         <figcaption class="visually-hidden">An illustrated lotus in full bloom. Shreya, a little pixel-art version of me, sits in it working on her laptop. You can click her, drag her anywhere, or move her with the arrow keys.</figcaption>
-        <a class="mx-postcard" href="plate.html?w=aankhein">
-          <span class="mat"><span class="mat__win"><img src="assets/img/aankhein.jpg" alt="Aankhein — five horizontal slices of the same eyes, graded acid-yellow to red, with the title in an italic serif" width="736" height="1308"></span></span>
-          <span class="mx-postcard__cap mono-s">Plate २७ · Aankhein</span>
-        </a>
       </figure>
     </div>
 
@@ -159,21 +155,9 @@
           </ol>
           <h4 class="pr-sub mono-s">From the work</h4>
           <ul class="pr-work">
-            <li><div class="pr-work__h"><b>Rentop</b><span class="mono-s">Vehicle rentals · ForkLyft</span></div>
-              <p>A feature sheet for the platform, QA test reports across testing rounds, a city landing page and hero-section concepts.</p>
-              <ul class="tags"><li class="tag">Feature sheet</li><li class="tag">QA reports</li><li class="tag">City page</li></ul></li>
-            <li><div class="pr-work__h"><b>Solace Care Platform</b><span class="mono-s">Independent build</span></div>
-              <p>An appointment and follow-up manager for patients, doctors and clinic admins: doctor search, slot holds, confirmations and a patient care timeline.</p>
-              <ul class="tags"><li class="tag">Three user roles</li><li class="tag">Booking flow</li></ul></li>
-            <li><div class="pr-work__h"><b>Catering operations app</b><span class="mono-s">ForkLyft</span></div>
-              <p>Role-based screens for admin, departments, dispatch and store, with menu and workflow pages and a demo walkthrough.</p>
-              <ul class="tags"><li class="tag">Workflows</li><li class="tag">Demo video</li></ul></li>
-            <li><div class="pr-work__h"><b>StarFire · Starsafe</b><span class="mono-s">ForkLyft</span></div>
-              <p>An end-to-end flow document and a beginner's guide to how the product works inside Odoo.</p>
-              <ul class="tags"><li class="tag">Flow doc</li><li class="tag">User guide</li></ul></li>
-            <li><div class="pr-work__h"><b>Capstone</b><span class="mono-s">University</span></div>
-              <p>An architecture and implementation guide for an AI-assisted business SaaS suite: CRM, help desk, books and analytics.</p>
-              <ul class="tags"><li class="tag">Product blueprint</li></ul></li>
+            <li><div class="pr-work__h"><b>Rentop</b><span class="mono-s">Associate Product Intern · ForkLyft</span></div>
+              <p>An in-house peer-to-peer marketplace where owners list idle vehicles and earn from renting them out. I shaped product decisions around what users actually needed, read the journeys to find where the product and its workflows were failing people, and carried booking management, notifications and other operational flows from requirement through to a built, working feature with the developers.</p>
+              <ul class="tags"><li class="tag">Product decisions</li><li class="tag">User journeys</li><li class="tag">Booking &amp; notifications</li><li class="tag">Dev coordination</li></ul></li>
           </ul>
           <button class="link pr-next" type="button" data-next-petal>Next petal <span class="arr">→</span></button>
         </article>
@@ -195,21 +179,12 @@
           </ol>
           <h4 class="pr-sub mono-s">From the work</h4>
           <ul class="pr-work">
-            <li><div class="pr-work__h"><b>Vizion Tools · Odoo go-live</b><span class="mono-s">ForkLyft</span></div>
-              <p>QA test instructions written up as a checklist for the go-live.</p>
-              <ul class="tags"><li class="tag">Go-live checklist</li></ul></li>
-            <li><div class="pr-work__h"><b>Three brands, one month</b><span class="mono-s">ForkLyft · Rentop · Vizion Tools</span></div>
-              <p>LinkedIn and X content calendars for three brands, planned side by side for November 2026.</p>
-              <ul class="tags"><li class="tag">Content calendars</li><li class="tag">Scheduling</li></ul></li>
-            <li><div class="pr-work__h"><b>Rentop · Startup Qatar</b><span class="mono-s">Programme application</span></div>
-              <p>The application package: pitch deck, founder profiles and a historical and projected financials workbook.</p>
-              <ul class="tags"><li class="tag">Pitch deck</li><li class="tag">Founder profiles</li><li class="tag">Financials</li></ul></li>
-            <li><div class="pr-work__h"><b>Many clients at once</b><span class="mono-s">ForkLyft studio</span></div>
-              <p>Client work running in parallel: Rentop, SwitchLess, Vizion Tools, Zohome, StarFire and a catering operations app.</p>
-              <ul class="tags"><li class="tag">Parallel delivery</li></ul></li>
-            <li><div class="pr-work__h"><b>Dubai Chambers · AI Agents Championship</b><span class="mono-s">With SwitchLess</span></div>
-              <p>Working notes for the championship.</p>
-              <ul class="tags"><li class="tag">Notes</li></ul></li>
+            <li><div class="pr-work__h"><b>StarFire</b><span class="mono-s">Fire safety operations ERP · Odoo</span></div>
+              <p>An ERP built in Odoo to run a fire safety services business. I held the task list and tracked development against it, chased developers on what was still pending, tested the Odoo instance, wrote up the bugs I found and followed them to a fix — checking as I went that the workflows matched how the client actually works.</p>
+              <ul class="tags"><li class="tag">Task tracking</li><li class="tag">Odoo testing</li><li class="tag">Bug documentation</li></ul></li>
+            <li><div class="pr-work__h"><b>V-Care</b><span class="mono-s">Car wash management app</span></div>
+              <p>An application for a car wash team to take incoming requests and follow each vehicle's status through the site. I ran the client conversations to understand the business and its workflows, turned that into development tasks, allocated and tracked them, tested the application end to end, and carried it through final feedback and approval to delivery.</p>
+              <ul class="tags"><li class="tag">Requirements</li><li class="tag">Client comms</li><li class="tag">End-to-end testing</li><li class="tag">Delivery</li></ul></li>
           </ul>
           <button class="link pr-next" type="button" data-next-petal>Next petal <span class="arr">→</span></button>
         </article>
@@ -231,15 +206,12 @@
           </ol>
           <h4 class="pr-sub mono-s">From the work</h4>
           <ul class="pr-work">
-            <li><div class="pr-work__h"><b>Zohome</b><span class="mono-s">ForkLyft</span></div>
-              <p>Reference images sent by the client, turned into a written design spec and then a coded, animated preview.</p>
-              <ul class="tags"><li class="tag">References → spec</li><li class="tag">Preview</li></ul></li>
-            <li><div class="pr-work__h"><b>SwitchLess</b><span class="mono-s">ForkLyft</span></div>
-              <p>A design brief and brand copy written up as documents, then carried through logo rounds, colour and type themes and the website.</p>
-              <ul class="tags"><li class="tag">Design brief</li><li class="tag">Brand copy</li></ul></li>
-            <li><div class="pr-work__h"><b>Rentop</b><span class="mono-s">ForkLyft</span></div>
-              <p>Test findings written up as QA reports for the team, round after round, through to a final report.</p>
-              <ul class="tags"><li class="tag">QA reports</li></ul></li>
+            <li><div class="pr-work__h"><b>V-Care</b><span class="mono-s">Car wash management app</span></div>
+              <p>The client-facing side of the build: gathering requirements, keeping the client in the loop, turning their feedback into internal tasks, testing the application, and seeing it through to end-to-end delivery.</p>
+              <ul class="tags"><li class="tag">Client communication</li><li class="tag">Requirement gathering</li><li class="tag">Task management</li><li class="tag">Testing</li><li class="tag">Delivery</li></ul></li>
+            <li><div class="pr-work__h"><b>Rentop</b><span class="mono-s">Vehicle rentals · ForkLyft</span></div>
+              <p>Support on the user side of the marketplace: helping riders, handling booking queries, and working through whatever came up around a booking.</p>
+              <ul class="tags"><li class="tag">Rider support</li><li class="tag">Booking support</li><li class="tag">User interaction</li></ul></li>
           </ul>
           <button class="link pr-next" type="button" data-next-petal>Next petal <span class="arr">→</span></button>
         </article>
@@ -250,23 +222,26 @@
           <header class="pr-head">
             <span class="pr-kicker mono-s"><span class="deva" lang="hi">घ</span> Petal D · Marketing</span>
             <h3 class="brutal">Marketing, branding &amp; strategy</h3>
-            <p class="pr-lede">Deciding what a brand should say and how it should look, then planning where and when it says it.</p>
+            <p class="pr-lede">Running the digital presence of several brands at once: <b>7 social accounts across three brands</b>, and <b>business listings on 9 platforms</b> &mdash; planned together, posted on a calendar, and kept findable.</p>
           </header>
           <ul class="pr-flow pr-flow--board">
-            <li>Brand positioning</li><li>Content strategy &amp; planning</li><li>Social media management</li><li>Campaign ideas</li>
-            <li>Competitor &amp; market research</li><li>Brand identity &amp; creative direction</li><li>Audience engagement</li><li>Storytelling</li>
+            <li>Social media management</li><li>Content calendars</li><li>Multi-brand coordination</li><li>Business listings</li>
+            <li>Local search visibility</li><li>Audience engagement</li><li>Brand storytelling</li><li>Competitor &amp; market research</li>
           </ul>
           <h4 class="pr-sub mono-s">From the work</h4>
           <ul class="pr-work">
-            <li><div class="pr-work__h"><b>SwitchLess</b><span class="mono-s">ForkLyft</span></div>
-              <p>Brand copy, three rounds of logo marks, colour and type themes, plus pitch and investor decks.</p>
-              <ul class="tags"><li class="tag">Identity</li><li class="tag">Decks</li></ul></li>
-            <li><div class="pr-work__h"><b>Rentop social</b><span class="mono-s">ForkLyft</span></div>
-              <p>Instagram brand identity, promotional posts and reels, 24 × 18 in print flex banners, a LinkedIn header and a LinkedIn &amp; X content calendar.</p>
-              <ul class="tags"><li class="tag">Instagram</li><li class="tag">Print</li><li class="tag">Calendar</li></ul></li>
-            <li><div class="pr-work__h"><b>Promo Campaign Compare</b><span class="mono-s">Independent project</span></div>
-              <p>An implementation plan for comparing promotional campaigns with a causal-impact analysis.</p>
-              <ul class="tags"><li class="tag">Campaign analysis</li></ul></li>
+            <li><div class="pr-work__h"><b>Vizion Tools</b><span class="mono-s">1 account</span></div>
+              <p>The brand's presence on LinkedIn.</p>
+              <ul class="tags"><li class="tag">LinkedIn</li></ul></li>
+            <li><div class="pr-work__h"><b>Rentop</b><span class="mono-s">3 accounts</span></div>
+              <p>Three channels run side by side, with the Instagram brand identity, promotional posts and reels, a LinkedIn header and a LinkedIn &amp; X content calendar.</p>
+              <ul class="tags"><li class="tag">X</li><li class="tag">Instagram</li><li class="tag">LinkedIn</li></ul></li>
+            <li><div class="pr-work__h"><b>ForkLyft</b><span class="mono-s">3 accounts</span></div>
+              <p>The parent brand's own three channels, planned and posted alongside the others.</p>
+              <ul class="tags"><li class="tag">X</li><li class="tag">Instagram</li><li class="tag">LinkedIn</li></ul></li>
+            <li><div class="pr-work__h"><b>ForkLyft Studio</b><span class="mono-s">9 listing platforms</span></div>
+              <p>Keeping the studio findable: business listings set up and maintained across nine directories and map services.</p>
+              <ul class="tags"><li class="tag">Google Business Profile</li><li class="tag">Justdial</li><li class="tag">Sulekha</li><li class="tag">Yellow Pages</li><li class="tag">Bing</li><li class="tag">Apple Business Connect</li><li class="tag">Facebook</li><li class="tag">Pinterest</li><li class="tag">2GIS</li></ul></li>
           </ul>
           <button class="link pr-next" type="button" data-next-petal>Next petal <span class="arr">→</span></button>
         </article>
@@ -288,18 +263,12 @@
           </ol>
           <h4 class="pr-sub mono-s">From the work</h4>
           <ul class="pr-work">
+            <li><div class="pr-work__h"><b>Photography Club</b><span class="mono-s">Management &amp; sorting lead · University</span></div>
+              <p>Coordinating a media team of 35&ndash;40 across 80+ university events &mdash; convocation, cultural festivals, sports and other productions &mdash; and running the photography assets behind them: sorting, managing and keeping the whole archive moving.</p>
+              <ul class="tags"><li class="tag">Team of 35&ndash;40</li><li class="tag">80+ events</li><li class="tag">Asset management</li></ul></li>
             <li><div class="pr-work__h"><b>This archive</b><span class="mono-s">Personal practice</span></div>
-              <p>Twenty-nine plates of collage, poster type and night photography, 2023 to 2026. <a class="link" href="#sel-t">Selected plates <span class="arr">↓</span></a> <a class="link" href="archive.html">The archive <span class="arr">→</span></a></p>
+              <p>Twenty-six plates of collage, poster type and night photography, 2023 to 2026. <a class="link" href="#sel-t">Selected plates <span class="arr">&darr;</span></a> <a class="link" href="archive.html">The archive <span class="arr">&rarr;</span></a></p>
               <ul class="tags"><li class="tag">Collage</li><li class="tag">Photography</li></ul></li>
-            <li><div class="pr-work__h"><b>Rentop video</b><span class="mono-s">ForkLyft</span></div>
-              <p>Short videos showing a trip from both the rider's and the host's side.</p>
-              <ul class="tags"><li class="tag">Video</li></ul></li>
-            <li><div class="pr-work__h"><b>Rentop city pages</b><span class="mono-s">ForkLyft</span></div>
-              <p>City description copy and imagery for city landing pages.</p>
-              <ul class="tags"><li class="tag">Web copy</li></ul></li>
-            <li><div class="pr-work__h"><b>SwitchLess</b><span class="mono-s">ForkLyft</span></div>
-              <p>A "works in a power cut" animation, and the hero video for the website.</p>
-              <ul class="tags"><li class="tag">Motion</li></ul></li>
           </ul>
           <button class="link pr-next" type="button" data-next-petal>Back to the first petal <span class="arr">↺</span></button>
         </article>
@@ -388,14 +357,14 @@
 
     <div class="series">
       <a class="series__col rise" href="archive.html#collage">
-        <div class="series__top"><span class="mono-s muted">Series A</span><span class="mono-s"><span data-count="collage">09</span> plates</span></div>
+        <div class="series__top"><span class="mono-s muted">Series A</span><span class="mono-s"><span data-count="collage">08</span> plates</span></div>
         <span class="series__deva" lang="hi">कतरन</span>
         <h3 class="brutal-s">Collage &amp; Cut-Paper</h3>
         <p>Cut-outs, comic bursts, textile borders and speech bubbles. Pop-art assembled from album photos and family-function costume.</p>
         <div class="series__thumbs" data-series-thumbs="collage" aria-hidden="true"></div>
       </a>
       <a class="series__col rise d1" href="archive.html#poster">
-        <div class="series__top"><span class="mono-s muted">Series B</span><span class="mono-s"><span data-count="poster">06</span> plates</span></div>
+        <div class="series__top"><span class="mono-s muted">Series B</span><span class="mono-s"><span data-count="poster">04</span> plates</span></div>
         <span class="series__deva" lang="hi">इश्तिहार</span>
         <h3 class="brutal-s">Poster &amp; Type</h3>
         <p>Single images that carry a title. Latin and Devanagari lettering doing as much work as the photograph.</p>
@@ -462,7 +431,7 @@
       </figure>
       <div class="spread__txt">
         <p class="pull rise">I like pictures that <em>talk back</em>. A dancer who hates her costume. A dog with opinions. A bus that burned and kept its date.</p>
-        <p class="measure rise d1">This archive collects twenty-nine plates made between December 2023 and October 2026: collage, poster type, and photographs taken after dark. Nearly all of it was cut, graded and lettered on a phone, using whatever was nearby: album photos, temple jewellery, textile borders, signboards, comic bursts.</p>
+        <p class="measure rise d1">This archive collects twenty-six plates made between December 2023 and October 2026: collage, poster type, and photographs taken after dark. Nearly all of it was cut, graded and lettered on a phone, using whatever was nearby: album photos, temple jewellery, textile borders, signboards, comic bursts.</p>
         <p class="measure rise d2">The site is set like the work: warm paper, deep courtyard shadow, two pigments, and Devanagari wherever a number needs a second voice.</p>
         <p style="margin-top:28px" class="rise d3"><a class="link" href="about.html">More about the practice <span class="arr">→</span></a></p>
       </div>
@@ -501,14 +470,14 @@
       <span><span><em>unforgettable.</em></span></span>
     </h2>
     <p class="lede muted rise" style="margin-top:24px">Commissions, collaborations, zine swaps, or just a reply to a plate you liked.</p>
-    <a class="email-btn rise d1" href="mailto:hello@yourname.in" data-email data-copy-email>
-      <span data-email-text>hello@yourname.in</span><span class="mono">Copy ↗</span>
+    <a class="email-btn rise d1" href="mailto:shreyatiwari30oct@gmail.com" data-email data-copy-email>
+      <span data-email-text>shreyatiwari30oct@gmail.com</span><span class="mono">Copy ↗</span>
     </a>
     <p class="copy-note mono-s" role="status" aria-live="polite"></p>
     <ul class="tags rise d2" style="margin-top:28px">
-      <li><a class="tag" href="#" data-social="instagram" rel="noopener">Instagram ↗</a></li>
-      <li><a class="tag" href="#" data-social="pinterest" rel="noopener">Pinterest ↗</a></li>
-      <li><a class="tag" href="#" data-social="behance" rel="noopener">Behance ↗</a></li>
+      <li><a class="tag" href="https://www.instagram.com/_cries.frantically_/?jplx=MWRzNGJsZ3JvNHpxag==" data-social="instagram" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+      <li><a class="tag" href="https://in.pinterest.com/bleeegghhhhh/_created/" data-social="pinterest" target="_blank" rel="noopener noreferrer">Pinterest ↗</a></li>
+      <li><a class="tag" href="https://www.linkedin.com/in/shreya-tiwari-7bb0b8262/" data-social="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
     </ul>
   </div>
 </section>
@@ -536,9 +505,9 @@
       <div style="grid-column:span 2">
         <h3>Elsewhere</h3>
         <ul class="mono-s">
-          <li><a href="#" data-social="instagram" rel="noopener">Instagram ↗</a></li>
-          <li><a href="#" data-social="pinterest" rel="noopener">Pinterest ↗</a></li>
-          <li><a href="#" data-social="behance" rel="noopener">Behance ↗</a></li>
+          <li><a href="https://www.instagram.com/_cries.frantically_/?jplx=MWRzNGJsZ3JvNHpxag==" data-social="instagram" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+          <li><a href="https://in.pinterest.com/bleeegghhhhh/_created/" data-social="pinterest" target="_blank" rel="noopener noreferrer">Pinterest ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/shreya-tiwari-7bb0b8262/" data-social="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
         </ul>
       </div>
       <div style="grid-column:span 2">

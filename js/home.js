@@ -3,7 +3,7 @@
    Loaded on index.html only, before js/maximal.js (which seats Shreya on
    the lotus it builds here: `.mx-lotus__seat`).
 
-   Opening sequence (first visit only, ~5 s, skippable, replayable):
+   Opening sequence (every home-page visit, ~5 s, skippable, replayable):
      0.0  dusk: the world is dark, a closed bud rises from the water
      0.5  outer petals unfold → middle ring → front ring; halo + world light up
      2.3  the golden pod opens
@@ -116,7 +116,6 @@
   function intro(opts) {
     if (!stage || playing) return;
     playing = true;
-    try { localStorage.setItem('kz-lotus-seen', '1'); } catch (_) {}
     window.scrollTo({ top: 0, behavior: "instant" });
     root.classList.add('mx-intro'); root.classList.remove('mx-intro-out');
     if (!dusk) { dusk = document.createElement('div'); dusk.className = 'mx-dusk'; dusk.setAttribute('aria-hidden', 'true'); document.body.appendChild(dusk); }
