@@ -670,7 +670,7 @@ a:hover .mat__win img, .mat:hover .mat__win img { transform: scale(1.03); }
 .cs-media.is-wide + .cs-side { grid-column: 1 / -1; position: static; display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); column-gap: var(--gutter); }
 .cs-media.is-wide + .cs-side > .cs-side__head { grid-column: 1 / span 5; }
 .cs-media.is-wide + .cs-side > .cs-side__body { grid-column: 7 / span 6; }
-.cs-side .brutal { margin: 14px 0 18px; overflow-wrap: anywhere; }
+.cs-side .brutal { margin: 14px 0 18px; overflow-wrap: break-word; }
 .cs-side .spec { margin: 24px 0; }
 .cs-side .lede { color: var(--ink-cream-dim); max-width: 40ch; }
 
@@ -813,8 +813,15 @@ html:not(.js) .curtain { display: none; }
   .spread__img--sticky { position: static; }
   .opento__a, .opento__b { grid-column: 1 / -1; }
 
-  .year { grid-template-columns: 1fr auto; padding-left: 12px; }
-  .year__list { grid-column: 1 / -1; }
+  /* A 1fr track plus white-space:nowrap is how "Undated" ended up printed
+     under the plate count: the label needs 195px of ink at this size and the
+     track resolved to 117px. Flex sizes both to their content instead, so a
+     four-figure year still shares the line with its count and only the long
+     label drops the count to a line of its own. */
+  .year { display: flex; flex-wrap: wrap; align-items: baseline;
+          column-gap: 14px; row-gap: 6px; padding-left: 12px; }
+  .year__y, .year > .mono { flex: 0 0 auto; }
+  .year__list { flex: 1 0 100%; }
 
   .ledger .l-series, .ledger th.l-series { display: none; }
   .ledger .l-thumb { width: 44px; padding-right: 12px; }

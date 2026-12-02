@@ -202,6 +202,14 @@
         if (k === i) { p.classList.remove('is-in'); void p.offsetWidth; p.classList.add('is-in'); }
       });
       if (dial) dial.setAttribute('data-active', i);
+      /* on a phone the tabs are a scrolling rail; a selection made from the
+         dial or the next-petal button can be off-screen, which reads as
+         nothing having happened. Bring it back into view. */
+      var rail = tabs[i].parentNode;
+      if (rail && rail.scrollWidth > rail.clientWidth + 4) {
+        var soft = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        rail.scrollTo({ left: tabs[i].offsetLeft - rail.offsetLeft, behavior: soft ? 'smooth' : 'auto' });
+      }
       pr.setAttribute('data-theme', panels[i].getAttribute('data-theme'));
       if (focus) tabs[i].focus();
       var line = tabs[i].getAttribute('data-shreya');

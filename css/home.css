@@ -143,7 +143,7 @@ html.mx-intro.mx-intro-out main > :not(.hero), html.mx-intro.mx-intro-out .foote
 }
 .pr-kicker{ color:var(--ink-slate); }
 .pr-kicker .deva{ color:var(--ci); font-size:1.25em; margin-right:4px; }
-.pr-head h3{ color:var(--ci); margin:6px 0 10px; font-size:clamp(1.35rem, .9rem + 1.6vw, 2.25rem); overflow-wrap:anywhere; }
+.pr-head h3{ color:var(--ci); margin:6px 0 10px; font-size:clamp(1.35rem, .9rem + 1.6vw, 2.25rem); overflow-wrap:break-word; }
 .pr-lede{ max-width:58ch; }
 .pr-sub{ margin:28px 0 12px; padding-top:14px; border-top:1px solid rgba(20,18,16,.22); color:var(--ink-slate); }
 
@@ -160,7 +160,7 @@ html.mx-intro.mx-intro-out main > :not(.hero), html.mx-intro.mx-intro-out .foote
 .pr-flow--timeline{ position:relative; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:12px; padding-top:30px; }
 .pr-flow--timeline::before{ content:""; position:absolute; left:0; right:0; top:10px; height:6px; background:repeating-linear-gradient(-55deg, var(--c) 0 5px, #F2A007 5px 10px); border-block:1px solid #141210; }
 .pr-flow--timeline li{ position:relative; min-width:0; }
-.pr-flow--timeline b, .pr-flow--film b{ font-size:.75rem; overflow-wrap:anywhere; }
+.pr-flow--timeline b, .pr-flow--film b{ font-size:.75rem; overflow-wrap:break-word; }
 .pr-flow--timeline li::before{ content:""; position:absolute; left:0; top:-30px; width:24px; height:24px; border-radius:50%; border:1.5px solid #141210; background:radial-gradient(circle, #FFE88A 0 25%, #F2A007 28% 58%, #E46A0C 61%); }
 /* C · a conversation */
 .pr-flow--chat{ display:grid; gap:10px; max-width:600px; }
@@ -223,8 +223,13 @@ html.mx-intro.mx-intro-out main > :not(.hero), html.mx-intro.mx-intro-out .foote
   .mx-postcard{ right:-4px; bottom:0; }
   .pr-nav{ grid-template-columns:1fr; }
   .pr-dial{ max-width:200px; margin:0 auto; }
-  .pr-tabs{ grid-auto-flow:column; grid-auto-columns:minmax(148px, 1fr); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; }
-  .pr-tabs [role="tab"]{ border-bottom:0; border-right:var(--border-ink); scroll-snap-align:start; }
+  /* 148px left about 60px for the label once the padding, the glyph column
+     and the gap were paid for -- and the labels measure 93-113px, so they
+     spilled out of the cell and under the next tab. The cell is now sized
+     from the widest label, and the glyph column and padding give back a few
+     pixels so the mono sub-label wraps in two tidy lines rather than four. */
+  .pr-tabs{ grid-auto-flow:column; grid-auto-columns:minmax(196px, 1fr); overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:thin; }
+  .pr-tabs [role="tab"]{ border-bottom:0; border-right:var(--border-ink); scroll-snap-align:start; grid-template-columns:1.9rem 1fr; gap:8px; padding:12px; }
   .pr-tabs [role="tab"]:last-child{ border-right:0; }
   .pr-flow--steps{ grid-template-columns:1fr; }
   .pr-flow--steps li::after{ display:none; }
@@ -238,6 +243,8 @@ html.mx-intro.mx-intro-out main > :not(.hero), html.mx-intro.mx-intro-out .foote
 @media (max-width:374px){
   .mx-hero .hero__visual{ max-width:300px; }
   .pr-dial{ max-width:150px; }
-  .pr-tabs{ grid-auto-columns:minmax(132px, 1fr); }
+  /* "& coordination" measures 121px and 184 left it exactly 121 -- no
+     margin for a different font render. */
+  .pr-tabs{ grid-auto-columns:minmax(192px, 1fr); }
   .pr-flow--film{ grid-template-columns:1fr; }
 }
